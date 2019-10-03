@@ -46,7 +46,7 @@
 + (int) `pos` : 칸 번호 **WILL DEPRECATE @ v.2.x**
 + (int) `col` : 열 번호 **ADDED @ v.1.5.0**
 + (int) `row` : 행 번호 **ADDED @ v.1.5.0**
-+ (int) `success` : 책 등록 여부 **WILL DEPRECATE @ v.2.x, USE `arAvailable`**
-+ (int) `arAvailable` : 책 등록 여부 (등록된 책만 AR로 볼 수 있음) **ADDED @ v.1.5.0**
++ (bool) `success` : 책 등록 여부 **WILL DEPRECATE @ v.2.x, USE `arAvailable`**
++ (bool) `arAvailable` : 책 등록 여부 (등록된 책만 AR로 볼 수 있음) **ADDED @ v.1.5.0**
 
 
