@@ -1,4 +1,4 @@
-# 책 검색
+# 책 목록 및 위치 검색
 
 책 검색은 GET 방식의 HTTP 요청을 보내고 JSON 형식의 결과를 반환합니다.
 
@@ -18,6 +18,7 @@
     "floor": 2,
     "shelf": 4,
     "pos": 4,
+    "dir": 1,
     "col": 2,
     "row": 3,
     "success": true,
@@ -44,6 +45,7 @@
 + (int) `floor` : 책장 위치 (층수)
 + (int) `shelf` : 책장 번호
 + (int) `pos` : 칸 번호 **WILL DEPRECATE @ v.2.x**
++ (int) `dir` : 칸 방향 (1=left, 2=right) **ADDED @ v.1.5.1**
 + (int) `col` : 열 번호 **ADDED @ v.1.5.0**
 + (int) `row` : 행 번호 **ADDED @ v.1.5.0**
 + (bool) `success` : 책 등록 여부 **WILL DEPRECATE @ v.2.x, USE `arAvailable`**
