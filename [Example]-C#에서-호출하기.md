@@ -14,17 +14,16 @@ using Newtonsoft.Json.Linq;
 
 public class GetBookInfo : MonoBehaviour
 {
-    // Start is called before the first frame update
     void Start()
     {
         Debug.Log("서버 요청중...");
-        StartCoroutine(GetBookList("언론"));
+        StartCoroutine(GetBookList("검색어"));
     }
 
 
-    IEnumerator GetBookList(string BookTitle) // 책이름->정보
+    IEnumerator GetBookList(string BookTitle)
     {
-        UnityWebRequest req = UnityWebRequest.Get("http://<server-ip>:<port>/jbnu?q=" + BookTitle);
+        UnityWebRequest req = UnityWebRequest.Get("http://<server-ip>:<port>/<lib-name>?q=" + BookTitle);
         yield return req.SendWebRequest();
 
         if (req.isNetworkError || req.isHttpError) // 서버 요청 오류
@@ -53,12 +52,6 @@ public class GetBookInfo : MonoBehaviour
                     bool arAvailable = (bool)books[i]["arAvailable"];    // AR 사용가능여부
                     int floor, shelf, dir, col, row;                     // 책 위치 정보
 
-                    // arAvailable가 false이면 DB에서 책 위치를 찾을 수 없음
-                    // 즉, AR에서 보여줄 수 없음. 아직 위치등록안된 책이 많음
-
-                    // 쿼리날릴때 책 제목을 "언론"으로 날리셈
-                    // 등록된것도 있거 아닌것도 있고 테스트하기 좋음
-
                     Debug.Log(title);
                     Debug.Log(canBorrow);
                     
@@ -70,14 +63,7 @@ public class GetBookInfo : MonoBehaviour
                         col = (int)books[i]["col"];
                         row = (int)books[i]["row"];
 
-                        // dir은 왼쪽/오른쪽 구분
-                        // 왼쪽이 1이고 오른쪽이 2임
-                        
                         Debug.Log("row= " + row + ", col= " + col + ", dir= " + dir);
-                    }
-                    else
-                    {
-                        // 책 미등록, ar 불가능
                     }
                 }
             }
@@ -85,9 +71,6 @@ public class GetBookInfo : MonoBehaviour
     }
 
 
-   
-
-    // Update is called once per frame
     void Update()
     {
         //Debug.Log("test");
